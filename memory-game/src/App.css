@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;                 /* déborde de l'écran : évite les bords nets */
+  background-image: url("https://i.pinimg.com/1200x/da/27/8b/da278bbb80d19de92fb1c2f026e78df3.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+  z-index: -1;                  /* passe derrière tout le reste */
+}
+body {
+  margin: 0;  
+}
+.app { 
+  text-align: center; 
+  padding: 20px; 
+}
+h1{
+  font-family: "Rye";
+  color:#e8cf94;
+}
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* Police Rye : à ajouter dans index.html (voir plus bas) */
+
+.infos-container {
+  max-width: 500px;              /* largeur du parchemin */
+  margin: 0 auto;                /* centré horizontalement */
+  padding: 24px 32px;
+  font-family: "Rye", serif;
+  color: #4a2e12;                /* brun foncé, comme de l'encre */
+  text-align: center;
+  /* Vieux papier : un dégradé du centre (clair) vers les bords (foncé) */
+  background: radial-gradient(ellipse at center, #f5e6c0 0%, #e8cf94 70%, #c9a45c 100%);
+  border: 3px solid #8b5a2b;
+  border-radius: 12px;
+  /* Ombre extérieure (relief) + ombre intérieure (bords brûlés) */
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    inset 0 0 40px rgba(120, 70, 20, 0.45);
+}
+.infos-container h4 {
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+}
+.infos-container p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+#start-button {
+  width: 90px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f6b400f6;
+  color: white;
+  font-size: 15px;
+  font-family: "Rye";
+  font-style: normal;
+}
+h3 {
+  color:#a16d42;
+  font-family: "Rye";
+  
+}
+#end-button {
+  width: 90px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f6b400f6;
+  color: white;
+  font-size: 15px;
+}
+.levels {
+   margin: 12px 0; 
+}
+.levels button { 
+  margin: 0 4px; 
+  padding: 8px 16px; 
+  border: none; 
+  border-radius: 8px;
+  cursor: pointer; 
+  background: #4d4d4d; 
+}
+.levels button.active { 
+  background: #f6b400f6; 
+  color: white; 
+}
+
+.infos { 
+  display: flex; 
+  justify-content: center; 
+  gap: 24px; 
+  margin-bottom: 16px; 
+  font-weight: bold; 
+}
+
+.board {
+  display: grid;
+  gap: 12px; 
+  justify-content: center; 
+}
+/* --------------Cartes----------- */
+/* https://www.youtube.com/watch?v=OV8MVmtgmoY */
+/* https://www.youtube.com/watch?v=QON4dFDzsiE */
+.card-container {
+  position: relative;
+  width: 90px;
+  height: 110px;
+  perspective: 700px; /* regle la distance entre l'oeuil et la carte */
+}
+.card { 
+  position: absolute;
+  width: 90px;
+  height: 110px; 
+  transform-style: preserve-3d;
+  /* on anime que la transformation */ 
+  transition: transform 0.5s ease; 
+  cursor: pointer; 
+}
+.card-face { 
+  position: absolute; 
+  inset: 0; 
+  display: flex; 
+  align-items: center;
+  justify-content: center; 
+  font-size: 2.5rem;
+  backface-visibility: hidden;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+.card .front {   
+  background: #fbdab7; 
+  border: 2px solid #f6b400f6;
+  transform: rotateY(180deg);
+}
+.card .back {
+  backface-visibility: hidden;  
+  background: rgb(121, 0, 0); 
+  color: #f6b400f6; 
+}
+/* Quand la crate est retourné toute la carte tourne à 180 degré */
+.card.flipped { 
+  transform: rotateY(180deg);
+}
+
+
